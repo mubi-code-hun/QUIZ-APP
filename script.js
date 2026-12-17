@@ -41,6 +41,7 @@ const answersElement = document.getElementById("answers");
 const progressElement = document.getElementById("progress");
 const nextButton = document.getElementById("next-btn");
 const feedbackElement = document.getElementById("feedback");
+const scoreElement = document.getElementById("score");
 
 function displayQuestion() {
   selectedAnswer = null;
@@ -53,6 +54,10 @@ function displayQuestion() {
 
   answersElement.innerHTML = "";
   feedbackElement.textContent = "";
+  scoreElement.textContent = `Score: ${userResponses.filter((answer, index) =>
+    answer === questions[index].correct
+  ).length}`;
+
   nextButton.disabled = true;
 
   question.answers.forEach((answer, index) => {
@@ -86,6 +91,18 @@ nextButton.addEventListener("click", () => {
 
   userResponses[currentQuestion] = selectedAnswer;
 
+  if (selectedAnswer === questions[currentQuestion].correct) {
+    feedbackElement.textContent = "Correct answer!";
+    feedbackElement.style.color = "green";
+  } else {
+    feedbackElement.textContent = "Incorrect answer!";
+    feedbackElement.style.color = "red";
+  }
+
+  scoreElement.textContent = `Score: ${userResponses.filter((answer, index) =>
+    answer === questions[index].correct
+  ).length}`;
+
   if (currentQuestion < questions.length - 1) {
     currentQuestion++;
     displayQuestion();
@@ -103,8 +120,12 @@ function showResults() {
   progressElement.textContent = "You have answered all questions.";
 
   answersElement.innerHTML = "";
+
   feedbackElement.textContent =
     `Your score: ${score} out of ${questions.length}`;
+
+  scoreElement.textContent =
+    `Final Score: ${score}/${questions.length}`;
 
   nextButton.style.display = "none";
 }
