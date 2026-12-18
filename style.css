@@ -1,42 +1,143 @@
 
-.quiz-container {
-  max-width: 600px;
-  margin: 50px auto;
-  padding: 25px;
-  text-align: center;
+* {
+  box-sizing: border-box;
+}
+
+body {
   font-family: Arial, sans-serif;
+  background: #eef2f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
 }
 
-.answer-btn {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+.quiz-container {
   background: white;
-  cursor: pointer;
+  width: 90%;
+  max-width: 550px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
 }
 
-.answer-btn:hover {
-  background: #eeeeee;
+h1 {
+  color: #2563eb;
+  margin-bottom: 20px;
 }
 
-.answer-btn.selected {
-  background: #dbeafe;
-  border: 2px solid #2563eb;
+#progress {
+  color: #555;
+  font-weight: bold;
 }
 
-#next-btn {
-  padding: 12px 25px;
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  margin: 15px 0 25px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  width: 20%;
+  height: 100%;
   background: #2563eb;
-  color: white;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+#question {
+  color: #222;
+  margin-bottom: 20px;
+}
+
+#answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px 18px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
 }
 
-#next-btn:disabled {
-  background: #999;
+.answer-btn {
+  background: #f1f5f9;
+  color: #222;
+  border: 1px solid #d1d5db;
+  text-align: left;
+}
+
+.answer-btn:hover {
+  background: #dbeafe;
+}
+
+.answer-btn.selected {
+  background: #bfdbfe;
+  border: 2px solid #2563eb;
+}
+
+#hint-btn {
+  background: #facc15;
+  color: #222;
+  margin: 5px;
+}
+
+#fifty-btn {
+  background: #8b5cf6;
+  color: white;
+  margin: 5px;
+}
+
+#next-btn {
+  background: #2563eb;
+  color: white;
+  margin-top: 15px;
+}
+
+#restart-btn {
+  background: #16a34a;
+  color: white;
+  margin-top: 15px;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
+}
+
+#hint-text {
+  color: #b45309;
+  font-weight: bold;
+}
+
+#feedback {
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+#score {
+  font-weight: bold;
+  color: #2563eb;
+  margin-top: 15px;
+}
+
+@media (max-width: 500px) {
+  .quiz-container {
+    padding: 20px;
+  }
 }
